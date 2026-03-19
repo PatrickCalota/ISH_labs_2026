@@ -6,11 +6,22 @@
 
 int vector_max(int *v, int len)
 {
-	int max;
-	unsigned int i;
+	int max = v[0];
+	unsigned int i = 1;
 
-	/**
-	 * TODO: Implement finding the maximum value in the vector
-	 */
-	return -1;
+while_label:
+	if (i < len) {
+	  goto cond_label;
+	} else {
+	   goto return_label;
+	}
+
+cond_label:
+        if (max < v[i])
+          max = v[i];
+        i ++;
+        goto while_label;
+
+return_label:
+	return max;
 }

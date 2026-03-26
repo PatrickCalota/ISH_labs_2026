@@ -12,9 +12,8 @@ int vector_max(int *v, int len)
 while_label:
 	if (i < len) {
 	  goto cond_label;
-	} else {
-	   goto return_label;
-	}
+	} 
+	goto return_label;
 
 cond_label:
         if (max < v[i])

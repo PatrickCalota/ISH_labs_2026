@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: BSD-3-Clause
+; SPDX-License-Identifier: BSD0-Clause
 
 %include "printf64.asm"
 
@@ -20,22 +20,28 @@ main:
     PRINTF64 `%u\n\x0`, rax ; print the first set
     PRINTF64 `%u\n\x0`, rbx ; print the second set
 
-    ; TODO1: reunion of the two sets
+    mov rcx, rax
+    or rcx, rbx
+    PRINTF64 `%u\n\x0`, rcx
 
-
-    ; TODO2: adding an element to a set
-
-
-    ; TODO3: intersection of the two sets
-
-
-    ; TODO4: the complement of a set
-
-
-    ; TODO5: removal of an element from a set
-
-
-    ; TODO6: difference of two sets
+    add rax, 260
+    PRINTF64 `%u\n\x0`, rax
+    
+    mov rcx, rax
+    and rcx, rbx
+    PRINTF64 `%u\n\x0`, rcx
+   
+    mov rcx, rax
+    not rcx
+    PRINTF64 `%u\n\x0`, rcx
+    
+    xor rax, 256
+    PRINTF64 `%u\n\x0`, rax
+ 
+    mov rcx, rax
+    xor rcx, rbx
+    and rcx, rax
+    PRINTF64 `%u\n\x0`, rcx
 
     xor rax, rax
 

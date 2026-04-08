@@ -29,14 +29,53 @@ add_byte_array_element:
     loop add_byte_array_element
 
     PRINTF64 `Byte array sum: %u\n\x0`, rax
-
+    
+    mov rcx, ARRAY_SIZE
+    xor rax, rax 
+    xor rdx, rdx
     ; TODO Compute sum for elements in word_array
-
+add_word_array_element:
+    mov dx, word [word_array + 2 * rcx - 2]
+    add rax, rdx
+    loop add_word_array_element
+    
+    PRINTF64 `Word array sum: %u\n\x0`, rax
+    mov rcx, ARRAY_SIZE
+    xor rax, rax
+    xor rdx, rdx
     ; TODO Compute sum for elements in dword_array
+add_dword_array_element:
+    mov edx, dword [dword_array + 4 * rcx - 4]
+    add rax, rdx
+    loop add_dword_array_element
+    
+    PRINTF64 `Dword array sum: %u\n\x0`, rax
+    mov rcx, ARRAY_SIZE
+    xor rax, rax
+    xor rdx, rdx
 
     ; TODO Compute sum for elements in qword_array
-
+add_qword_array_element:
+    mov rdx, qword [qword_array + 8 * rcx - 8]
+    add rax, rdx
+    loop add_qword_array_element
+    
+    PRINTF64 `Qword array sum: %lu\n\x0`, rax
+    mov rcx, ARRAY_SIZE
+    xor rax, rax
+    xor rdx, rdx 
     ; TODO Compute sum for elements in big_qword_array
-
+   
+    xor r8, r8
+    mov rax, qword [big_qword_array]
+    add rax, [big_qword_array + 8]
+    jnc add_third
+    inc r8
+add_third:
+    add rax, qword [big_qword_array + 16]
+    jnc print_answer
+    inc r8
+print_answer:
+    PRINTF64 `128-bit addition example: 0x%lx%016lx\n\x0`, r8, rax
     leave
     ret

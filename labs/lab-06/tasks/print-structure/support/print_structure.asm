@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: BSD-3-Clause
+;SPDX-License-Identifier: BSD-3-Clause
 
 %include "printf64.asm"
 
@@ -40,6 +40,11 @@ main:
     ; birth_year is 1993
     ; age is 22
     ; group is '323CA'
+    
+    mov word [sample_student + birth_year], 1993
+    mov byte [sample_student + age], 22
+    mov dword [sample_student + group], '323C'
+    mov byte [sample_student + group + 4], 'A'
 
     lea rsi, [sample_student + name]
     mov rdi, format_name

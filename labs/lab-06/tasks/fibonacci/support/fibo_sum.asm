@@ -20,9 +20,25 @@ main:
     ; TODO: calculate the sum of first N fibonacci numbers
     ;       (f(0) = 0, f(1) = 1)
     xor rax, rax     ;store the sum in rax
-
-    ; Use the loop instruction
-
+    
+    mov rcx, [N]
+    cmp rcx, 1
+    je print_sum
+    add rax, 1
+    cmp rcx, 2
+    je print_sum
+    dec rcx
+    dec rcx
+    mov r8, 0
+    mov r9, 1
+keep_adding:
+    mov r10, r8
+    add r10, r9 
+    add rax, r10
+    mov r8, r9
+    mov r9, r10
+    loop keep_adding
+print_sum:
     mov rdi, sum_print_format
     mov rsi, [N]
     mov rdx, rax

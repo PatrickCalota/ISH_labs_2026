@@ -2,6 +2,8 @@
 
 %include "printf64.asm"
 
+%define ARRAY_SIZE 10
+
 section .bss
     array3: resw 10
 
@@ -16,9 +18,30 @@ global main
 main:
     push rbp
     mov rbp, rsp
-    ; TODO: Traversing array1 and array2 and putting the result in array3
+    
+    xor rcx, rcx
+while_start:
+    cmp rcx, ARRAY_SIZE
+    je while_end
+    mov al, [array1 + 1 * rcx]
+    mov ah, [array2 + 1 * rcx]
+    mul ah
+    mov word [array3 + 2 * rcx], ax
+    inc rcx
+    jmp while_start
+while_end:
+   
     PRINTF64 `The array that results from the product of the corresponding elements in array1 and array2 is:\n\x0`
-    ; TODO: Traversing array3 and displaying its elements
+    xor rcx, rcx
+print_start:
+    cmp rcx, ARRAY_SIZE
+    je print_end
+    mov rax, [array3 + 2 * rcx]
+    PRINTF64 `%hd `, rax
+    inc rcx
+    jmp print_start
+print_end:
+
     PRINTF64 `\n\x0`
     leave
     ret

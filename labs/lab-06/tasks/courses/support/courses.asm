@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: BSD-3-Clause
 
-%include "printf64.asm"
+; %include "printf64.asm"
 
 extern printf
 
@@ -22,6 +22,10 @@ section .data
     unassigned:		db "Student unassigned :(", 0
 	v_students_count:    dq 5
     v_courses_count:    dq 3
+    
+    format_name db "%s ---- ", 0
+    format_class db "%s", 10,  0
+    input_str db "The student list is", 0
 
     students:
 		istruc student_t
@@ -76,7 +80,65 @@ global main
 main:
 	push rbp
 	mov rbp, rsp
-	PRINTF64 `The students list is:\n\x0`
-	; TODO: Print the list of students and the courses where they are assigned
-    leave
-    ret
+        
+        mov rdi, format_class
+        mov rsi, input_str 
+        call printf
+		
+        lea r8, [students]
+        xor rcx, rcx
+        
+while_start:
+        cmp rcx, qword [v_students_count]
+        je while_end
+
+        mov rax, rcx           
+        imul rax, student_t_size         
+        lea r8, [students + rax]         
+
+        push r8
+        push rcx
+        lea rdi, [format_name]           
+        lea rsi, [r8 + name]             
+        xor rax, rax                     
+        call printf
+        pop rcx
+        pop r8
+
+        cmp dword [r8 + check], 0
+        je print_unassigned         
+
+print_assigned:
+        mov rax, qword [r8 + id_course] 
+        imul rax, course_t_size          
+
+        push r8
+        push rcx
+        lea rdi, [format_class]
+      
+        lea rsi, [courses + rax + name_course] 
+        xor rax, rax
+        call printf
+        pop rcx
+        pop r8
+        
+        jmp next_student      
+
+print_unassigned:
+       
+        push r8
+        push rcx
+        lea rdi, [format_class]
+        lea rsi, [unassigned]          
+        xor rax, rax
+        call printf
+        pop rcx
+        pop r8
+
+next_student:
+        inc rcx
+        jmp while_start
+
+while_end:
+        leave
+        ret
